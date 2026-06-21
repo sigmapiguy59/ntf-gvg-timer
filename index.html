@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1118">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Nine Tailed Foxes GvG Timer</title>
+<style>
+:root{--bg:#0d1118;--panel:#171d29;--text:#f4f7fb;--muted:#aeb8c8;--blue:#5fa5ff;--red:#ff5050;--gold:#ffd241;--purple:#b973ff;--orange:#ff9137}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#1b2433,var(--bg));color:var(--text);font-family:system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+h1{margin:0;font-size:clamp(24px,6vw,36px);letter-spacing:.05em}.sub{color:var(--muted);font-size:14px;margin-top:3px}
+.timer{background:rgba(23,29,41,.94);border:1px solid #303a4d;border-radius:22px;padding:22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#clock{font-size:clamp(70px,20vw,140px);font-weight:850;line-height:1;letter-spacing:.03em}
+#phase{font-size:clamp(20px,5vw,30px);font-weight:750;margin-top:12px}
+#next{color:var(--muted);font-size:clamp(15px,3.8vw,20px);margin-top:10px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+button{border:0;border-radius:14px;padding:16px 18px;font-weight:850;font-size:17px;cursor:pointer;color:white;background:#2b3446;touch-action:manipulation}
+.start{background:var(--blue)}.pause{background:var(--gold);color:#241800}.reset{background:#465064}.test{background:var(--purple)}
+.settings{margin-top:14px;color:var(--muted);font-size:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+input,select{vertical-align:middle} select{background:#202838;color:white;border:1px solid #3a455a;border-radius:8px;padding:7px;max-width:280px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card{background:rgba(23,29,41,.86);border:1px solid #303a4d;border-radius:18px;padding:15px}.card h2{margin:0 0 8px;font-size:20px}.j1 h2{color:var(--red)}.j2 h2{color:var(--blue)}
+ul{margin:0;padding-left:19px;color:#e7ecf5;line-height:1.48}.timeline{margin-top:14px;background:rgba(23,29,41,.86);border:1px solid #303a4d;border-radius:18px;padding:15px}
+.row{display:grid;grid-template-columns:72px 90px 1fr;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}.row:last-child{border-bottom:0}
+.time{font-weight:850}.tag{font-weight:850}.blue{color:var(--blue)}.gold{color:var(--gold)}.purple{color:var(--purple)}.orange{color:var(--orange)}
+.current{background:rgba(255,255,255,.09);border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
+.install{display:none;margin-top:10px;background:#263248;border:1px solid #3a455a;border-radius:14px;padding:12px;color:var(--muted);text-align:center}
+@media(max-width:720px){header{display:block}.grid{grid-template-columns:1fr}.buttons{grid-template-columns:1fr 1fr}.row{grid-template-columns:62px 78px 1fr;font-size:13px}.wrap{padding:12px}.timer{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>NINE TAILED FOXES</h1><div class="sub">Where Winds Meet • GvG Jungle Countdown</div></div><div class="sub">Installable PWA</div></header>
+<section class="timer">
+<div id="clock">30:00</div><div id="phase">Ready</div><div id="next">Next: Match Start</div>
+<div class="buttons"><button class="start" onclick="startTimer()">Start</button><button class="pause" onclick="pauseTimer()">Pause</button><button class="reset" onclick="resetTimer()">Reset</button><button class="test" onclick="speak('Test announcement. Jungle 1 enemy jungles. Jungle 2 home jungles.')">Test Voice</button></div>
+<div class="settings">
+<label><input id="voiceOn" type="checkbox" checked> Voice</label>
+<label><input id="beepOn" type="checkbox" checked> Beep</label>
+<label>Voice: <select id="voiceSelect"></select></label>
+<label>Speed: <input id="rate" type="range" min="0.75" max="1.15" step="0.05" value="0.90"></label>
+<label>Pitch: <input id="pitch" type="range" min="0.8" max="1.4" step="0.05" value="1.05"></label>
+</div>
+<div id="installBox" class="install">Tip: add this page to your home screen after hosting it.</div>
+</section>
+<div class="grid">
+<div class="card j1"><h2>Jungle 1 — Offense Backup</h2><ul><li>Start: 3 Top Bulwark, 1 Goose Link</li><li>Opening: Enemy Top Jungle</li><li>27:30: Top Outpost</li><li>Recurring: Enemy Jungles every 5 min</li><li>Default: Support Offense</li></ul></div>
+<div class="card j2"><h2>Jungle 2 — Defense Backup</h2><ul><li>Start: 3 Bottom Bulwark, 1 Goose Link</li><li>Opening: Enemy Bottom Jungle</li><li>27:30: Bottom Outpost</li><li>Recurring: Home Jungles every 5 min</li><li>Default: Support Defense</li></ul></div>
+</div>
+<section class="timeline"><div id="timelineRows"></div></section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
